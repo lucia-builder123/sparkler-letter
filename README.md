@@ -23,7 +23,7 @@
 | 撤销 / 清空 | 写的字和烟花会一直留着，只有这两个按钮会拿走 |
 | 不开摄像头 | 用「放烟花」「换背景」按钮，也可以直接在屏幕上写 |
 
-写完可以填上 To 和 From、复制链接发给朋友，或者存成视频。朋友看完可以写一张回给你。
+写完可以填上 To 和 From，点「分享」复制链接，或者存成视频、图片。朋友看完可以写一张回给你。
 
 - **不用注册，没有服务器**：字、笔迹和烟花的位置都压缩在链接里。
 - **画面不上传**：摄像头只在本机处理。
@@ -51,7 +51,7 @@
 
 ### 看有多少人用
 
-去 [goatcounter.com](https://www.goatcounter.com) 免费注册，把你的代号填到 `config.js` 的 `analytics.goatcounter`，`host` 换成你的域名。会统计打开、开摄像头、写字、放烟花、换背景、写完、发链接、存视频的次数。不用 cookie，不记录写的内容、名字和摄像头画面。留空就完全不统计。自己测试时打开 `网址?count=off`，这台设备就不再计入。
+去 [goatcounter.com](https://www.goatcounter.com) 免费注册，把你的代号填到 `config.js` 的 `analytics.goatcounter`，`host` 换成你的域名。会统计打开、开摄像头、写字、放烟花、换背景、写完、发链接、存视频、存图片的次数。不用 cookie，不记录写的内容、名字和摄像头画面。留空就完全不统计。自己测试时打开 `网址?count=off`，这台设备就不再计入。
 
 *Optional anonymous counts through GoatCounter: no cookies, and never what people write or what the camera sees. Leave it empty to turn it off.*
 

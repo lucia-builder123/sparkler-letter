@@ -148,6 +148,10 @@ addText(text, taken, whole) { // 加一段字，返回笔画；taken = 已经占
     const smoke = Array.from({ length: 9 }, () => ({ a: rnd() * 6.283, d: rnd() * .7, r: .4 + rnd() * .5, b: .05 + rnd() * .08 }));
     this.bursts.push({ x, y, r, seed, rays, dust, smoke, t: at || -delay - (rise ? .55 : 0), rise, s: 0 });
   }
+  settle() { // 立刻变成写好的样子：烟花开完，名字全亮，没有火花 At once as it looks when finished
+    for (const b of this.bursts) { b.t = Math.max(b.t, 9); if (b.s < 1) this.paint(b, 1); }
+    if (this.lays.length) this.finishInk(); const { tip, power, ring } = this; this.tip = null; this.power = this.want = this.ring = 0; this.sparks = []; this.captionA = 1; this.fade = 1; this.shineAt = Math.max(this.shineAt, .5); this.frame(.001); this.tip = tip; this.power = power; this.ring = ring;
+  }
   calm() { this.bursts = []; this.glints = []; this.fc.clearRect(0, 0, this.W, this.H); this.captionA = 0; }
   refire() { this.fc.clearRect(0, 0, this.W, this.H); for (const b of this.bursts) { const s = b.s; b.s = 0; if (s) this.paint(b, s); } }
   ray(b, q, s) { const d = b.r * this.S * q.l * s, [x, y] = this.px([b.x, b.y]); return [x + Math.cos(q.a) * d, y + Math.sin(q.a) * d + b.r * this.S * .17 * s * s]; }

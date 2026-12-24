@@ -17,19 +17,19 @@
 <script type="importmap">
 {
  "imports": {
-  "./config.js": "./config.js?v=20261224c",
-  "./js/stage.js": "./js/stage.js?v=20261224c",
-  "./js/hand.js": "./js/hand.js?v=20261224c",
-  "./js/audio.js": "./js/audio.js?v=20261224c",
-  "./js/card.js": "./js/card.js?v=20261224c",
-  "./js/text.js": "./js/text.js?v=20261224c",
-  "./js/count.js": "./js/count.js?v=20261224c",
-  "./js/point.js": "./js/point.js?v=20261224c",
-  "./js/palm.js": "./js/palm.js?v=20261224c"
+  "./config.js": "./config.js?v=20261224d",
+  "./js/stage.js": "./js/stage.js?v=20261224d",
+  "./js/hand.js": "./js/hand.js?v=20261224d",
+  "./js/audio.js": "./js/audio.js?v=20261224d",
+  "./js/card.js": "./js/card.js?v=20261224d",
+  "./js/text.js": "./js/text.js?v=20261224d",
+  "./js/count.js": "./js/count.js?v=20261224d",
+  "./js/point.js": "./js/point.js?v=20261224d",
+  "./js/palm.js": "./js/palm.js?v=20261224d"
  }
 }
 </script>
-<link rel="stylesheet" href="style.css?v=20261224c">
+<link rel="stylesheet" href="style.css?v=20261224d">
 </head>
 <body>
 <main id="stage">
@@ -75,6 +75,7 @@
       <div class="tools">
         <button id="bAgain"></button>
         <button id="bMore" data-t="more"></button>
+        <button id="bRestart" data-t="restart"></button>
         <button id="bVideo" data-t="video"></button>
         <button class="menu" aria-controls="top" aria-expanded="false" data-t="menu"></button>
         <button id="bShare" class="main"></button>
@@ -82,6 +83,20 @@
     </section>
   </div>
 </main>
+<dialog id="send" aria-labelledby="mT">
+  <h2 id="mT" data-t="mail"></h2>
+  <div id="ways">
+    <button id="oLink" class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><span><b data-t="oLink"></b><i data-t="oLinkB"></i></span></button>
+    <button id="oVideo" class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><span><b data-t="oVideo"></b><i data-t="oVideoB"></i></span></button>
+    <button id="oImage" class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3 2.4 4-3.9 4.5 4.5"/></svg><span><b data-t="oImage"></b><i data-t="oImageB"></i></span></button>
+  </div>
+  <div id="ready" hidden>
+    <p id="readyT"></p>
+    <button id="bGive" class="main" data-t="give"></button>
+    <button id="bKeep" data-t="keep"></button>
+  </div>
+  <button class="close" data-t="close"></button>
+</dialog>
 <dialog id="guide" aria-labelledby="gT">
   <h2 id="gT" data-t="guide"></h2>
   <div class="ways">
@@ -108,6 +123,6 @@
     <div class="row"><button type="button" class="close" data-t="close"></button><button id="bSend" class="main" data-t="sendT"></button></div>
   </form>
 </dialog>
-<script type="module" src="js/app.js?v=20261224c"></script>
+<script type="module" src="js/app.js?v=20261224d"></script>
 </body>
 </html>

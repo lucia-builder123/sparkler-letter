@@ -19,7 +19,7 @@ const T = {
   zh: {
     home: '伸出食指，指尖就是仙女棒，在夜空里写字。也可以敲字，让它替你写。', cam: '开摄像头写', plain: '不开摄像头',
     from: (n, to) => `${to ? to + '，' : ''}${n || '有人'}${/[\w.]$/.test(n) ? ' ' : ''}用仙女棒给你写了一句话`, card: '打开摄像头，火光会照亮你的脸。画面只留在你的设备上。', light: '点燃看看', noCam: '不开摄像头，直接看',
-    say: '写出来', sayPh: '敲几个字，或直接用手写', scene: '换背景', undo: '撤销', clear: '清空', fire: '放烟花', done: '写完了', menu: '更多', toPh: '写给谁', namePh: '你的名字', again: '再看一次', preview2: '完整效果', video: '存视频', more: '继续写', send: '把链接发给朋友', reply: n => n ? `给 ${n} 回一张` : '写一张回给 TA', repo: '开源，做一张你自己的',
+    say: '写出来', sayPh: '敲几个字，或直接用手写', scene: '换背景', undo: '撤销', clear: '清空', fire: '放烟花', done: '写完了', menu: '更多', toPh: '写给谁', namePh: '你的名字', again: '再看一次', preview2: '完整效果', video: '存视频', more: '继续写', send: '分享', restart: '重新开始', sure: '确定清空？', mail: '把这封信寄出去', oLink: '链接', oLinkB: '对方能看到字一笔一笔写出来，还能回一张', oVideo: '视频', oVideoB: '从头播一遍，录好就能发小红书、朋友圈', oImage: '图片', oImageB: '存下写好的这一张，最快', give: '发出去或存到相册', keep: '下载文件', gotVideo: '视频录好了。', gotImage: '图片做好了。', savedImage: '图片已保存', reply: n => n ? `给 ${n} 回一张` : '写一张回给 TA', repo: '开源，做一张你自己的',
     guide: '手势说明', talk: '反馈', ok: '知道了', close: '关闭',
     g1: '伸出食指：写字', g1b: '其他手指收起来，指尖亮起火花就能写，字跟着指尖走。收起食指或张开手就停笔。', g2: '张开手掌停住：放烟花', g2b: '一次一朵，会留在画面上。合上再张开，放下一朵。', g5: '张开手掌平移：换背景', g5b: '往左或往右滑一下，黑色背景和两张夜景轮流切换。', counted: '本站匿名统计使用次数，不记录你写的内容和画面。', g3: '不开摄像头也能玩：直接用手指在屏幕上写，或点「放烟花」「换背景」。', g4: '识别不准时：只伸一只手，离镜头半米左右，房间亮一点。',
     talkT: '说说你的感受', rate: '你觉得怎么样？', r3: '很喜欢', r2: '还不错', r1: '不太行', note: '哪里不顺手，或想要什么功能？', talkP: '只会发送你在这里填的内容，以及你用的是手机还是电脑、有没有开摄像头、界面语言。不会发送画面和贺卡内容。', sendT: '发送', need: '选一个评价，或写几个字', sending: '正在发送…', thanks: '收到了，谢谢你！', sendFail: '没发出去，请检查网络后再试一次。你写的内容还在。', talkPreview: '这是预览版，反馈不会真的发出。上线并填好接收邮箱后就能用。', noInbox: '还没有设置接收反馈的地方。',
@@ -31,7 +31,7 @@ const T = {
   en: {
     home: 'Point a finger and write across the night like a sparkler. Or type, and it writes for you.', cam: 'Write with the camera', plain: 'Without the camera',
     from: (n, to) => `${to ? to + ', ' : ''}${n || (to ? 'someone' : 'Someone')} wrote you something with a sparkler`, card: 'With the camera on, its light falls on your face. The picture never leaves your device.', light: 'Light it', noCam: 'Watch without the camera',
-    say: 'Write it', sayPh: 'Type, or write by hand', scene: 'Scene', undo: 'Undo', clear: 'Clear', fire: 'Firework', done: 'Done', menu: 'More', toPh: 'Their name', namePh: 'Your name', again: 'Watch again', preview2: 'Play it all', video: 'Save video', more: 'Edit', send: 'Send the link', reply: n => n ? `Write back to ${n}` : 'Write one back', repo: 'Open source. Make your own',
+    say: 'Write it', sayPh: 'Type, or write by hand', scene: 'Scene', undo: 'Undo', clear: 'Clear', fire: 'Firework', done: 'Done', menu: 'More', toPh: 'Their name', namePh: 'Your name', again: 'Watch again', preview2: 'Play it all', video: 'Save video', more: 'Edit', send: 'Share', restart: 'Start over', sure: 'Clear it all?', mail: 'Send your letter', oLink: 'Link', oLinkB: 'They watch it being written, and can write back', oVideo: 'Video', oVideoB: 'Plays from the start while it records', oImage: 'Picture', oImageB: 'The finished card, right away', give: 'Send it or save to Photos', keep: 'Download the file', gotVideo: 'Your video is ready.', gotImage: 'Your picture is ready.', savedImage: 'Picture saved', reply: n => n ? `Write back to ${n}` : 'Write one back', repo: 'Open source. Make your own',
     guide: 'Gestures', talk: 'Feedback', ok: 'Got it', close: 'Close',
     g1: 'Point one finger: write', g1b: 'Fold the others. When the fingertip lights up, the line follows it. Fold the finger or open your hand to stop.', g2: 'Hold an open palm: firework', g2b: 'One at a time, and it stays. Close your hand and open it again for the next.', g5: 'Slide an open palm: new scene', g5b: 'Move it left or right to go through the dark background and two city nights.', counted: 'This site counts visits anonymously. It never records what you write or the camera.', g3: 'No camera? Draw on the screen with your finger, or tap Firework and Scene.', g4: 'If it misses you: show one hand, about half a metre away, in a brighter room.',
     talkT: 'Tell us what you think', rate: 'How was it?', r3: 'Loved it', r2: 'It was OK', r1: 'Not great', note: 'What felt awkward, or what would you add?', talkP: 'This sends only what you enter here, plus phone or computer, camera on or off, and the page language. Never the picture or your card.', sendT: 'Send', need: 'Pick a rating or write a few words', sending: 'Sending…', thanks: 'Got it. Thank you!', sendFail: 'That did not send. Check your connection and try again. Your words are still here.', talkPreview: 'This is a preview, so nothing is sent. It works once the site is live with an inbox set.', noInbox: 'No feedback inbox has been set up yet.',
@@ -246,8 +246,22 @@ function stepHand(now) { // 手势：伸食指写字，张开停住放烟花，�
 
 // ---------- 分享 sharing ----------
 const view = () => { const [w, h] = ratio(); return { w, h, cam: hand.cameraOn(), bg: stage.bg }; };
-async function share() {
+function openSend() { // 选怎么寄出去 Choose how to send it
   if (received) return startWrite(hand.cameraOn());
+  $('ways').hidden = false; $('ready').hidden = true; count('share-open', '打开了分享'); $('send').showModal();
+}
+let parcel = null;                                     // 做好了、等着发出去的文件 A finished file waiting to be sent
+function download(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); hint(t(/^image/.test(file.type) ? 'savedImage' : 'saved'), 4000); }
+async function give(file, fresh) { // 手机上打开系统的分享菜单，电脑上直接下载 The share sheet on a phone, a download on a computer
+  if (!touch || !navigator.canShare?.({ files: [file] })) return download(file);
+  if (fresh) try { await navigator.share({ files: [file] }); if ($('send').open && !$('ready').hidden) $('send').close(); return; } catch (e) { if (e.name === 'AbortError') return; }
+  // 录完视频时，手机不允许网页自己弹菜单，要再点一下 After a recording the phone wants one more tap before it opens the sheet
+  parcel = file; $('ways').hidden = true; $('ready').hidden = false; $('readyT').textContent = t(/^image/.test(file.type) ? 'gotImage' : 'gotVideo'); if (!$('send').open) $('send').showModal();
+}
+function picture() { // 把写好的样子存成图片 The finished card as a picture
+  stage.settle(); $('cv').toBlob(b => { if (!b) return hint(t('recFail'), 4000); count('image-saved', '存了图片'); give(new File([b], 'sparkler-letter.jpg', { type: 'image/jpeg' }), true); }, 'image/jpeg', .93);
+}
+async function share() {
   if (preview) return hint(t('preview'), 7000);
   const name = cleanName($('name').value), to = cleanName($('to').value), url = location.origin + location.pathname + '#c=' + encode({ name, to, items, bursts, view: view() }), msg = t('share', name, to);
   if (touch && navigator.share) { try { await navigator.share({ text: msg, url }); count('link-sent', '发出或复制了链接'); return; } catch (e) { if (e.name === 'AbortError') return; } }
@@ -264,8 +278,7 @@ function record() {
   rec.onstop = async () => {
     busy = false; count('video-saved', '存了视频'); st.getVideoTracks().forEach(v => v.stop());
     const ext = type.includes('mp4') ? 'mp4' : 'webm', file = new File([new Blob(parts, { type: type.split(';')[0] })], 'sparkler-letter.' + ext, { type: type.split(';')[0] });
-    if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); hint(t('saved'), 4000);
+    give(file);
   };
   busy = true; rec.start(1000); perform(() => rec.stop());
 }
@@ -278,7 +291,17 @@ $('bClear').onclick = () => { items = []; bursts = []; log = []; $('say').value 
 $('bFire').onclick = () => { sound.start(); const [w, h] = ratio(), a = bursts.length % 2 ? 1 : -1; openPalm([a * w * (.2 + Math.random() * .35), -h * (.25 + Math.random() * .3)]); };
 $('bDone').onclick = finish;
 $('bScene').onclick = () => slide(1);
-$('bShare').onclick = share;
+$('bShare').onclick = openSend;
+for (const [id, go] of [['oLink', share], ['oVideo', () => { if (!busy) record(); }], ['oImage', picture]]) $(id).onclick = () => { $('send').close(); if (preview) return hint(t('preview'), 7000); go(); };
+$('bGive').onclick = () => parcel && give(parcel, true);
+$('bKeep').onclick = () => { if (parcel) download(parcel); $('send').close(); };
+let sure = 0;
+const unsure = () => { clearTimeout(sure); sure = 0; $('bRestart').textContent = t('restart'); };
+$('bRestart').onclick = () => { // 点两次才清空；From 和背景留着，方便写给下一个人 Two taps to clear; From and the background stay for the next letter
+  if (!sure) { $('bRestart').textContent = t('sure'); sure = setTimeout(unsure, 4000); return; }
+  unsure(); items = []; bursts = []; log = []; named = false; $('to').value = $('say').value = ''; wipe(); count('restart', '重新开始'); show('write');
+};
+$('bRestart').onblur = () => sure && unsure();
 $('bAgain').onclick = () => { if (!busy) perform(); };
 $('bVideo').onclick = () => { if (!busy) record(); };
 $('bMore').onclick = () => { if (busy) return; named = false; stopTimers(); show('write'); };
