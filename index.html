@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>仙女棒来信 · Sparkler Letter</title>
+<meta name="claude:search" content="An interactive New Year card. You type a few words and a golden sparkler writes them in brush handwriting, or you write in the air yourself. Opening your palm sets off fireworks that stay in the picture. A link plays it again for a friend. Also called light painting, sparkler writing or a gesture greeting card.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="点燃一根仙女棒，在空中写字。朋友打开链接，会看到它把你的字重新写一遍。Write in the air with a sparkler. Your friend's link writes it again.">
+<meta property="og:title" content="有人用仙女棒给你写了一句话">
+<meta property="og:description" content="点开，看它重新写一遍 · A sparkler wrote you something">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucia-builder123.github.io/sparkler-letter/">
+<meta property="og:image" content="https://lucia-builder123.github.io/sparkler-letter/docs/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b16">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="夜色里的一根仙女棒"></canvas>
+  <div id="top">
+    <button id="bGuide" class="ghost" data-t="guide"></button>
+    <button id="bTalk" class="ghost" data-t="talk"></button>
+    <button id="bFrame" class="ghost" data-t="frame"></button>
+    <button id="bSound" class="ghost"></button>
+    <button id="bLang" class="ghost"></button>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+  <section id="home" class="panel">
+    <h1 id="hTitle"></h1>
+    <p id="hText"></p>
+    <button id="bA" class="main"></button>
+    <button id="bB"></button>
+  </section>
+  <section id="write" class="bar" hidden>
+    <form id="sayRow">
+      <input id="say" autocomplete="off" enterkeyhint="go">
+      <button id="bSay" class="main" data-t="say"></button>
+    </form>
+    <div class="tools">
+      <button id="bUndo" data-t="undo"></button>
+      <button id="bClear" data-t="clear"></button>
+      <button id="bFire" data-t="fire"></button>
+      <button id="bScene" data-t="scene"></button>
+      <button id="bDone" data-t="done"></button>
+    </div>
+  </section>
+  <section id="done" class="panel" hidden>
+    <label id="nameRow"><span data-t="sign"></span><input id="name" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
+    <button id="bShare" class="main"></button>
+    <div class="row">
+      <button id="bAgain"></button>
+      <button id="bVideo" data-t="video"></button>
+      <button id="bMore" data-t="more"></button>
+    </div>
+    <button id="bTalk2" class="ghost" data-t="talk2"></button>
+    <a id="repo" target="_blank" rel="noopener" data-t="repo" hidden></a>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="gT">
+  <h2 id="gT" data-t="guide"></h2>
+  <div class="ways">
+    <figure><svg viewBox="0 0 150 172" aria-hidden="true"><path class="ink" d="M106.6,26.0c-10,-20 -22,-18 -26,-2s-14,20 -22,4s-14,-20 -26,2"/><g class="hand"><polygon points="84.0,138.0 104.2,125.7 113.9,106.6 105.2,94.7 89.2,92.3 76.1,93.9 65.3,97.0"/><path d="M73.0,134.0l2,34h16l4,-34z"/><polyline points="104.2,125.7 113.9,106.6 109.5,90.5 99.6,81.9"/><polyline points="105.2,94.7 106.4,65.4 106.7,48.1 106.6,34.3"/><polyline points="89.2,92.3 91.0,69.2 94.1,76.6 95.7,87.1"/><polyline points="76.1,93.9 80.6,74.4 84.2,81.0 84.6,89.8"/><polyline points="65.3,97.0 70.8,83.9 74.3,89.9 75.7,96.6"/></g><g class="fire"><path d="M109.6,25.8L116.3,25.5" stroke-width="1.4"/><path d="M109.4,27.1L116.0,29.7" stroke-width="1.4"/><path d="M108.9,27.9L115.6,33.6" stroke-width="1.4"/><path d="M107.5,28.9L111.0,39.9" stroke-width="1.4"/><path d="M106.4,29.0L106.0,36.5" stroke-width="1.4"/><path d="M105.4,28.8L102.3,36.1" stroke-width="1.4"/><path d="M104.6,28.3L100.1,33.3" stroke-width="1.4"/><path d="M103.9,27.3L92.6,32.7" stroke-width="1.4"/><path d="M103.6,25.8L91.9,25.0" stroke-width="1.4"/><path d="M103.9,24.7L97.3,21.5" stroke-width="1.4"/><path d="M104.4,24.0L96.7,16.9" stroke-width="1.4"/><path d="M105.5,23.2L101.5,11.9" stroke-width="1.4"/><path d="M106.8,23.0L107.3,16.4" stroke-width="1.4"/><path d="M107.8,23.3L112.1,13.5" stroke-width="1.4"/><path d="M108.7,23.9L113.8,18.8" stroke-width="1.4"/><path d="M109.3,24.8L115.4,22.3" stroke-width="1.4"/><circle cx="106.6" cy="26.0" r="3"/></g></svg><figcaption><b data-t="g1"></b><span data-t="g1b"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 150 172" aria-hidden="true"><g class="hand"><polygon points="69.7,142.0 85.6,135.0 98.1,122.4 85.5,98.5 74.5,95.5 64.8,97.6 56.5,103.9"/><path d="M66.7,138.0l2,34h16l4,-34z"/><polyline points="85.6,135.0 98.1,122.4 107.1,110.6 115.1,102.8"/><polyline points="85.5,98.5 92.4,80.7 95.4,70.2 97.7,60.4"/><polyline points="74.5,95.5 75.0,75.3 74.9,62.9 74.1,52.0"/><polyline points="64.8,97.6 59.4,80.1 56.5,69.2 53.6,59.9"/><polyline points="56.5,103.9 49.0,92.3 44.0,84.8 40.0,77.7"/></g><g class="fire"><path d="M82.5,112.4L95.0,113.7" stroke-width="1.6"/><path d="M81.8,114.9L101.3,122.8" stroke-width="1.6"/><path d="M80.5,117.1L90.4,124.9" stroke-width="1.6"/><path d="M78.7,118.9L90.8,136.0" stroke-width="1.6"/><path d="M76.4,120.0L80.5,131.9" stroke-width="1.6"/><path d="M73.9,120.5L74.8,141.5" stroke-width="1.6"/><path d="M71.3,120.2L68.3,132.5" stroke-width="1.6"/><path d="M69.0,119.3L58.4,137.4" stroke-width="1.6"/><path d="M67.0,117.7L57.8,126.3" stroke-width="1.6"/><path d="M65.5,115.6L46.8,125.1" stroke-width="1.6"/><path d="M64.7,113.2L52.3,115.5" stroke-width="1.6"/><path d="M64.5,110.6L43.6,108.5" stroke-width="1.6"/><path d="M65.2,108.1L53.5,103.4" stroke-width="1.6"/><path d="M66.5,105.9L50.0,92.8" stroke-width="1.6"/><path d="M68.3,104.1L61.1,93.8" stroke-width="1.6"/><path d="M70.6,103.0L63.8,83.1" stroke-width="1.6"/><path d="M73.1,102.5L72.6,89.9" stroke-width="1.6"/><path d="M75.7,102.8L80.7,82.4" stroke-width="1.6"/><path d="M78.0,103.7L84.4,92.8" stroke-width="1.6"/><path d="M80.0,105.3L95.3,90.9" stroke-width="1.6"/><path d="M81.5,107.4L92.7,101.7" stroke-width="1.6"/><path d="M82.3,109.8L103.0,106.0" stroke-width="1.6"/><path d="M109.3,115.1L107.9,115.0" stroke-width="1.4"/><path d="M106.9,125.0L118.0,129.6" stroke-width="1.4"/><path d="M101.7,133.9L100.6,133.0" stroke-width="1.4"/><path d="M94.2,140.9L101.2,150.7" stroke-width="1.4"/><path d="M85.1,145.6L84.6,144.2" stroke-width="1.4"/><path d="M75.0,147.5L75.6,159.5" stroke-width="1.4"/><path d="M64.8,146.4L65.2,145.0" stroke-width="1.4"/><path d="M55.4,142.6L49.3,153.0" stroke-width="1.4"/><path d="M47.3,136.2L48.4,135.2" stroke-width="1.4"/><path d="M41.4,127.8L30.7,133.3" stroke-width="1.4"/><path d="M38.1,118.1L39.5,117.9" stroke-width="1.4"/><path d="M37.7,107.9L25.7,106.7" stroke-width="1.4"/><path d="M40.1,98.0L41.5,98.5" stroke-width="1.4"/><path d="M45.3,89.1L35.9,81.7" stroke-width="1.4"/><path d="M52.8,82.1L53.6,83.3" stroke-width="1.4"/><path d="M61.9,77.4L58.0,66.1" stroke-width="1.4"/><path d="M72.0,75.5L72.0,77.0" stroke-width="1.4"/><path d="M82.2,76.6L85.0,64.9" stroke-width="1.4"/><path d="M91.6,80.4L90.9,81.7" stroke-width="1.4"/><path d="M99.7,86.8L108.4,78.5" stroke-width="1.4"/><path d="M105.6,95.2L104.3,95.8" stroke-width="1.4"/><path d="M108.9,104.9L120.7,102.6" stroke-width="1.4"/></g></svg><figcaption><b data-t="g2"></b><span data-t="g2b"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 150 172" aria-hidden="true"><g class="ghosted" transform="translate(-26 0)"><g class="hand"><polygon points="69.7,142.0 85.6,135.0 98.1,122.4 85.5,98.5 74.5,95.5 64.8,97.6 56.5,103.9"/><path d="M66.7,138.0l2,34h16l4,-34z"/><polyline points="85.6,135.0 98.1,122.4 107.1,110.6 115.1,102.8"/><polyline points="85.5,98.5 92.4,80.7 95.4,70.2 97.7,60.4"/><polyline points="74.5,95.5 75.0,75.3 74.9,62.9 74.1,52.0"/><polyline points="64.8,97.6 59.4,80.1 56.5,69.2 53.6,59.9"/><polyline points="56.5,103.9 49.0,92.3 44.0,84.8 40.0,77.7"/></g></g><g transform="translate(16 0)"><g class="hand"><polygon points="69.7,142.0 85.6,135.0 98.1,122.4 85.5,98.5 74.5,95.5 64.8,97.6 56.5,103.9"/><path d="M66.7,138.0l2,34h16l4,-34z"/><polyline points="85.6,135.0 98.1,122.4 107.1,110.6 115.1,102.8"/><polyline points="85.5,98.5 92.4,80.7 95.4,70.2 97.7,60.4"/><polyline points="74.5,95.5 75.0,75.3 74.9,62.9 74.1,52.0"/><polyline points="64.8,97.6 59.4,80.1 56.5,69.2 53.6,59.9"/><polyline points="56.5,103.9 49.0,92.3 44.0,84.8 40.0,77.7"/></g></g><path class="arrow" d="M14,20h118M116,8l16,12l-16,12M30,8l-16,12l16,12"/></svg><figcaption><b data-t="g5"></b><span data-t="g5b"></span></figcaption></figure>
+  </div>
+  <p data-t="g3"></p>
+  <p data-t="g4"></p>
+  <button class="main close" data-t="ok"></button>
+</dialog>
+<dialog id="talk" aria-labelledby="tT">
+  <form id="talkForm">
+    <h2 id="tT" data-t="talkT"></h2>
+    <fieldset id="rate"><legend data-t="rate"></legend>
+      <label><input type="radio" name="rate" value="love"><span data-t="r3"></span></label>
+      <label><input type="radio" name="rate" value="ok"><span data-t="r2"></span></label>
+      <label><input type="radio" name="rate" value="bad"><span data-t="r1"></span></label>
+    </fieldset>
+    <label class="stack" for="note"><span data-t="note"></span><textarea id="note" rows="4" maxlength="500"></textarea></label>
+    <p class="small" data-t="talkP"></p>
+    <p id="talkMsg" aria-live="polite"></p>
+    <div class="row"><button type="button" class="close" data-t="close"></button><button id="bSend" class="main" data-t="sendT"></button></div>
+  </form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
