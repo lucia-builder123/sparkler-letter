@@ -25,16 +25,16 @@ export function cleanName(s) {
   return [...String(s || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim()].slice(0, MAX_NAME).join('');
 }
 
-// 一张贺卡 = 署名 + 依次写下的字和笔迹 + 每一朵烟花 A card = name + words and strokes in order + every firework
+// 一张贺卡 = From 和 To + 依次写下的字和笔迹 + 每一朵烟花 A card = both names + words and strokes in order + every firework
 const MAX_TEXT = 40, U = 600;
 export const MAX_BURSTS = 24, MAX_WORDS = 4;
 export const cleanText = s => [...String(s || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, MAX_TEXT).join('');
 
-export function encode({ name, items, bursts, view }) {
+export function encode({ name, to, items, bursts, view }) {
   for (let eps = .0016; ; eps *= 1.5) {
-    const out = [4], put = v => { while (v > 127) { out.push((v & 127) | 128); v >>>= 7; } out.push(v); }, signed = v => put(v < 0 ? -v * 2 - 1 : v * 2);
+    const out = [5], put = v => { while (v > 127) { out.push((v & 127) | 128); v >>>= 7; } out.push(v); }, signed = v => put(v < 0 ? -v * 2 - 1 : v * 2);
     const str = s => { const b = new TextEncoder().encode(s); put(b.length); out.push(...b); };
-    str(cleanName(name)); put(Math.round(view.w * 100)); put(Math.round(view.h * 100)); put(view.cam ? 1 : 0); put(view.bg || 0);
+    str(cleanName(name)); str(cleanName(to)); put(Math.round(view.w * 100)); put(Math.round(view.h * 100)); put(view.cam ? 1 : 0); put(view.bg || 0);
     const fire = bursts.slice(0, MAX_BURSTS);
     put(fire.length); for (const b of fire) { signed(Math.round(b.x * 100)); signed(Math.round(b.y * 100)); put(Math.round(b.r * 100)); put(b.seed & 16383); }
     const list = items.slice(0, MAX_STROKES); put(list.length);
@@ -55,8 +55,8 @@ export function decode(code) {
     const get = () => { let v = 0, sh = 0, c; do { if (i >= b.length || sh > 21) throw 0; c = b[i++]; v |= (c & 127) << sh; sh += 7; } while (c & 128); return v; };
     const signed = () => { const v = get(); return v & 1 ? -(v + 1) / 2 : v / 2; };
     const str = max => { const n = get(); if (n > max * 4 || i + n > b.length) throw 0; i += n; return new TextDecoder().decode(b.slice(i - n, i)); };
-    const version = get(); if (version !== 3 && version !== 4) return null;
-    const name = cleanName(str(MAX_NAME)), view = { w: get() / 100, h: get() / 100, cam: !!get(), bg: version > 3 ? get() : 0 }, nb = get(), bursts = [], items = [];
+    const version = get(); if (version < 3 || version > 5) return null;               // 旧链接照样能打开 Older links still open
+    const name = cleanName(str(MAX_NAME)), to = version > 4 ? cleanName(str(MAX_NAME)) : '', view = { w: get() / 100, h: get() / 100, cam: !!get(), bg: version > 3 ? get() : 0 }, nb = get(), bursts = [], items = [];
     if (view.w < .3 || view.h < .3 || view.w > 4 || view.h > 4 || nb > MAX_BURSTS) return null;
     for (let k = 0; k < nb; k++) { const f = { x: signed() / 100, y: signed() / 100, r: get() / 100, seed: get() }; if (Math.abs(f.x) > 4 || Math.abs(f.y) > 4 || f.r < .05 || f.r > 1) return null; bursts.push(f); }
     const count = get(); let total = 0, words = 0;
@@ -69,6 +69,6 @@ export function decode(code) {
       for (let j = 0; j < n; j++) { x += signed(); y += signed(); if (Math.abs(x) > 4 * U || Math.abs(y) > 4 * U) return null; pts.push([x / U, y / U]); }
       items.push({ pts });
     }
-    return { name, view, items, bursts };
+    return { name, to, view, items, bursts };
   } catch { return null; }
 }

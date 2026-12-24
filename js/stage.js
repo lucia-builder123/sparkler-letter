@@ -25,10 +25,11 @@ export class Stage {
   constructor(canvas) {
     this.cv = canvas; this.c = canvas.getContext('2d', { alpha: false });
     this.tip = null; this.power = 0; this.want = 0; this.sparks = []; this.embers = []; this.bursts = []; this.glints = []; this.flash = 0; this.lays = []; this.shineAt = 0;
-    this.line = []; this.t = 0; this.fade = 1; this.bg = 0; this.swap = null; this.pics = cfg.backgrounds.map(() => null); this.caption = ''; this.captionA = 0; this.resize();
+    this.line = []; this.t = 0; this.fade = 1; this.bg = 0; this.swap = null; this.pics = cfg.backgrounds.map(() => null); this.names = { to: '', from: '' }; this.captionA = 0; this.resize();
   }
   resize() {
-    const r = this.cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2, (this.cap || 1600) / Math.max(r.width, r.height, 1));
+    const r = this.cv.getBoundingClientRect(), long = Math.max(r.width, r.height, 1), cap = this.cap || 1600;
+    const k = Math.max(Math.min(devicePixelRatio || 1, 2, cap / long), Math.min(cap, 1280) / long);      // 长边至少 1280，存下来的视频才清楚 At least 1280 on the long side, so saved videos look sharp
     const w = Math.round(r.width * k) & ~1, h = Math.round(r.height * k) & ~1;
     if (!w || !h || (w === this.W && h === this.H)) return false;
     this.W = this.cv.width = w; this.H = this.cv.height = h; this.S = Math.min(w, h); this.u = this.S / 720;
@@ -110,7 +111,7 @@ addText(text, taken, whole) { // 加一段字，返回笔画；taken = 已经占
     let lay;
     if (!taken) lay = layout(text, W, H, cameraOn() ? .54 : .43);
     else { // 放在空位更大的那一边 Use whichever side has more room
-      const up = [H * .1, taken[0] - 12 * u], down = [taken[1] + 12 * u, H * .75], [a, b] = down[1] - down[0] >= up[1] - up[0] ? down : up, room = Math.max(b - a, H * .1);
+      const up = [H * .16, taken[0] - 12 * u], down = [taken[1] + 12 * u, H * .84], [a, b] = down[1] - down[0] >= up[1] - up[0] ? down : up, room = Math.max(b - a, H * .1);
       lay = layout(text, W, H, (a + Math.min(room, H * .3) / 2) / H, Math.min(room, H * .3), .8);
       if (a === up[0]) { const d = b - lay.bottom; for (const g of lay.glyphs) g.y += d; lay.top += d; lay.bottom += d; }
     }
@@ -252,7 +253,14 @@ addText(text, taken, whole) { // 加一段字，返回笔画；taken = 已经占
     }
     if (this.ring > 0 && this.palm) { const [x, y] = this.palm, k = this.ring, r = (150 - 90 * k) * u; c.globalCompositeOperation = 'lighter'; c.globalAlpha = k; c.drawImage(glow, x - r, y - r, r * 2, r * 2); for (let i = 0; i < 9; i++) { const an = i * .698 + this.t * 5, d = (1 - k) * 120 * u + 10 * u; c.drawImage(glow, x + Math.cos(an) * d - 8 * u, y + Math.sin(an) * d - 8 * u, 16 * u, 16 * u); } }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    if (this.captionA > 0.01 && this.caption) { c.fillStyle = rgba(core, this.captionA * .92); c.font = `${50 * u}px ${captionFont}`; c.textAlign = 'center'; c.fillText(this.caption, W / 2, this.captionY || H * .64, W * .84); }
+    if (this.captionA > 0.01) { // 像一封信：To 在左上，From 在右下 Like a letter: To at the top left, From at the bottom right
+      const put = (s, size, a, right) => {
+        const f = z => { c.font = `${z * u}px ${captionFont}`; return c.measureText(s).width; }, max = W * (right ? .62 : .56), wide = f(size); if (wide > max) f(size * max / wide);
+        c.textAlign = right ? 'right' : 'left'; c.textBaseline = right ? 'alphabetic' : 'top'; c.shadowColor = 'rgba(4,7,16,.95)'; c.fillStyle = rgba(core, this.captionA * a);
+        const x = right ? W - 54 * u : 54 * u, y = right ? H - 42 * u : 42 * u; for (const b of [18, 5]) { c.shadowBlur = b * u; c.fillText(s, x, y); }
+      };
+      c.save(); if (this.names.to) put('To ' + this.names.to, 70, .96); if (this.names.from) put('From ' + this.names.from, 58, .8, true); c.restore();
+    }
   }
 
   paintScene() { // 没有摄像头时的夜景 The night view used when there is no camera

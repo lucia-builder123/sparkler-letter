@@ -17,61 +17,70 @@
 <script type="importmap">
 {
  "imports": {
-  "./config.js": "./config.js?v=20261224b",
-  "./js/stage.js": "./js/stage.js?v=20261224b",
-  "./js/hand.js": "./js/hand.js?v=20261224b",
-  "./js/audio.js": "./js/audio.js?v=20261224b",
-  "./js/card.js": "./js/card.js?v=20261224b",
-  "./js/text.js": "./js/text.js?v=20261224b",
-  "./js/count.js": "./js/count.js?v=20261224b",
-  "./js/point.js": "./js/point.js?v=20261224b",
-  "./js/palm.js": "./js/palm.js?v=20261224b"
+  "./config.js": "./config.js?v=20261224c",
+  "./js/stage.js": "./js/stage.js?v=20261224c",
+  "./js/hand.js": "./js/hand.js?v=20261224c",
+  "./js/audio.js": "./js/audio.js?v=20261224c",
+  "./js/card.js": "./js/card.js?v=20261224c",
+  "./js/text.js": "./js/text.js?v=20261224c",
+  "./js/count.js": "./js/count.js?v=20261224c",
+  "./js/point.js": "./js/point.js?v=20261224c",
+  "./js/palm.js": "./js/palm.js?v=20261224c"
  }
 }
 </script>
-<link rel="stylesheet" href="style.css?v=20261224b">
+<link rel="stylesheet" href="style.css?v=20261224c">
 </head>
 <body>
 <main id="stage">
-  <canvas id="cv" role="img" aria-label="夜色里的一根仙女棒"></canvas>
+  <div id="view">
+    <canvas id="cv" role="img" aria-label="夜色里的一根仙女棒"></canvas>
+    <p id="hint" aria-live="polite"></p>
+  </div>
   <div id="top">
+    <button id="bAgain2" class="ghost only-narrow" data-t="preview2"></button>
     <button id="bGuide" class="ghost" data-t="guide"></button>
     <button id="bTalk" class="ghost" data-t="talk"></button>
-    <button id="bFrame" class="ghost" data-t="frame"></button>
+    <button id="bFrame" class="ghost"></button>
     <button id="bSound" class="ghost"></button>
     <button id="bLang" class="ghost"></button>
+    <a id="repo" class="ghost" target="_blank" rel="noopener" data-t="repo" hidden></a>
   </div>
-  <p id="hint" aria-live="polite"></p>
   <section id="home" class="panel">
     <h1 id="hTitle"></h1>
     <p id="hText"></p>
     <button id="bA" class="main"></button>
     <button id="bB"></button>
   </section>
-  <section id="write" class="bar" hidden>
-    <form id="sayRow">
-      <input id="say" autocomplete="off" enterkeyhint="go">
-      <button id="bSay" class="main" data-t="say"></button>
-    </form>
-    <div class="tools">
-      <button id="bUndo" data-t="undo"></button>
-      <button id="bClear" data-t="clear"></button>
-      <button id="bFire" data-t="fire"></button>
-      <button id="bScene" data-t="scene"></button>
-      <button id="bDone" data-t="done"></button>
-    </div>
-  </section>
-  <section id="done" class="panel" hidden>
-    <label id="nameRow"><span data-t="sign"></span><input id="name" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
-    <button id="bShare" class="main"></button>
-    <div class="row">
-      <button id="bAgain"></button>
-      <button id="bVideo" data-t="video"></button>
-      <button id="bMore" data-t="more"></button>
-    </div>
-    <button id="bTalk2" class="ghost" data-t="talk2"></button>
-    <a id="repo" target="_blank" rel="noopener" data-t="repo" hidden></a>
-  </section>
+  <div id="dock">
+    <section id="write" class="bar">
+      <form id="sayRow">
+        <input id="say" autocomplete="off" enterkeyhint="go">
+        <button id="bSay" class="main" data-t="say"></button>
+      </form>
+      <div class="tools">
+        <button id="bUndo" data-t="undo"></button>
+        <button id="bClear" data-t="clear"></button>
+        <button id="bFire" data-t="fire"></button>
+        <button id="bScene" data-t="scene"></button>
+        <button class="menu" aria-controls="top" aria-expanded="false" data-t="menu"></button>
+        <button id="bDone" data-t="done"></button>
+      </div>
+    </section>
+    <section id="done" class="bar">
+      <div id="names">
+        <label><span>To</span><input id="to" maxlength="20" autocomplete="off" enterkeyhint="next"></label>
+        <label><span>From</span><input id="name" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
+      </div>
+      <div class="tools">
+        <button id="bAgain"></button>
+        <button id="bMore" data-t="more"></button>
+        <button id="bVideo" data-t="video"></button>
+        <button class="menu" aria-controls="top" aria-expanded="false" data-t="menu"></button>
+        <button id="bShare" class="main"></button>
+      </div>
+    </section>
+  </div>
 </main>
 <dialog id="guide" aria-labelledby="gT">
   <h2 id="gT" data-t="guide"></h2>
@@ -99,6 +108,6 @@
     <div class="row"><button type="button" class="close" data-t="close"></button><button id="bSend" class="main" data-t="sendT"></button></div>
   </form>
 </dialog>
-<script type="module" src="js/app.js?v=20261224b"></script>
+<script type="module" src="js/app.js?v=20261224c"></script>
 </body>
 </html>
