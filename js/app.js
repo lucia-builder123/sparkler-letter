@@ -1,5 +1,5 @@
 import cfg from '../config.js';
-import { Stage } from './stage.js';
+import { CityStage, greetingPaths, mountLanding } from './landing.js?v=20261224-viewfinder';
 import * as hand from './hand.js';
 import * as sound from './audio.js';
 import { encode, decode, cleanName, cleanText, MAX_BURSTS, MAX_WORDS } from './card.js';
@@ -21,7 +21,7 @@ const T = {
     from: (n, to) => `${to ? to + '，' : ''}${n || '有人'}${/[\w.]$/.test(n) ? ' ' : ''}用仙女棒给你写了一句话`, card: '打开摄像头，火光会照亮你的脸。画面只留在你的设备上。', light: '点燃看看', noCam: '不开摄像头，直接看',
     say: '写出来', sayPh: '敲几个字，或直接用手写', scene: '换背景', undo: '撤销', clear: '清空', fire: '放烟花', done: '写完了', menu: '更多', toPh: '写给谁', namePh: '你的名字', again: '再看一次', preview2: '完整效果', video: '存视频', more: '继续写', send: '分享', restart: '重新开始', sure: '确定清空？', mail: '把这封信寄出去', oLink: '链接', oLinkB: '对方能看到字一笔一笔写出来，还能回一张', oVideo: '视频', oVideoB: '从头播一遍，录好就能发小红书、朋友圈', oImage: '图片', oImageB: '存下写好的这一张，最快', give: '发出去或存到相册', keep: '下载文件', gotVideo: '视频录好了。', gotImage: '图片做好了。', savedImage: '图片已保存', reply: n => n ? `给 ${n} 回一张` : '写一张回给 TA', repo: '开源，做一张你自己的',
     guide: '手势说明', talk: '反馈', ok: '知道了', close: '关闭',
-    g1: '伸出食指：写字', g1b: '其他手指收起来，指尖亮起火花就能写，字跟着指尖走。收起食指或张开手就停笔。', g2: '张开手掌停住：放烟花', g2b: '一次一朵，会留在画面上。合上再张开，放下一朵。', g5: '张开手掌平移：换背景', g5b: '往左或往右滑一下，黑色背景和两张夜景轮流切换。', counted: '本站匿名统计使用次数，不记录你写的内容和画面。', g3: '不开摄像头也能玩：直接用手指在屏幕上写，或点「放烟花」「换背景」。', g4: '识别不准时：只伸一只手，离镜头半米左右，房间亮一点。',
+    g1: '伸出食指：写字', g1b: '其他手指收起来，指尖亮起火花就能写，字跟着指尖走。收起食指或张开手就停笔。', g2: '张开手掌停住：放烟花', g2b: '一次一朵，会留在画面上。合上再张开，放下一朵。', g5: '张开手掌平移：换背景', g5b: '往左或往右滑一下，黑色背景和城市夜景轮流切换。', counted: '本站匿名统计使用次数，不记录你写的内容和画面。', g3: '不开摄像头也能玩：直接用手指在屏幕上写，或点「放烟花」「换背景」。', g4: '识别不准时：只伸一只手，离镜头半米左右，房间亮一点。',
     talkT: '说说你的感受', rate: '你觉得怎么样？', r3: '很喜欢', r2: '还不错', r1: '不太行', note: '哪里不顺手，或想要什么功能？', talkP: '只会发送你在这里填的内容，以及你用的是手机还是电脑、有没有开摄像头、界面语言。不会发送画面和贺卡内容。', sendT: '发送', need: '选一个评价，或写几个字', sending: '正在发送…', thanks: '收到了，谢谢你！', sendFail: '没发出去，请检查网络后再试一次。你写的内容还在。', talkPreview: '这是预览版，反馈不会真的发出。上线并填好接收邮箱后就能用。', noInbox: '还没有设置接收反馈的地方。',
     frame: '竖屏', frameOff: '横屏', soundOn: '声音开', soundOff: '声音关', lang: 'EN',
     hTouch: '在下面敲字，或直接在屏幕上写', hHand: '在下面敲字，或伸出食指隔空写\n张开手掌停住放烟花，左右平移换背景', hLoad: p => `正在准备手势识别 ${p}%，可以先敲字`, hPalm: '张开手掌停住放烟花，左右平移换背景', hFire: '点一次「放烟花」，放一朵', full: '画面写满了，先撤销或清空吧', hGift: '张开手掌，烟花会从你手里绽放', hTrackFail: '手势识别没加载出来，敲字和按钮照样能用',
@@ -33,7 +33,7 @@ const T = {
     from: (n, to) => `${to ? to + ', ' : ''}${n || (to ? 'someone' : 'Someone')} wrote you something with a sparkler`, card: 'With the camera on, its light falls on your face. The picture never leaves your device.', light: 'Light it', noCam: 'Watch without the camera',
     say: 'Write it', sayPh: 'Type, or write by hand', scene: 'Scene', undo: 'Undo', clear: 'Clear', fire: 'Firework', done: 'Done', menu: 'More', toPh: 'Their name', namePh: 'Your name', again: 'Watch again', preview2: 'Play it all', video: 'Save video', more: 'Edit', send: 'Share', restart: 'Start over', sure: 'Clear it all?', mail: 'Send your letter', oLink: 'Link', oLinkB: 'They watch it being written, and can write back', oVideo: 'Video', oVideoB: 'Plays from the start while it records', oImage: 'Picture', oImageB: 'The finished card, right away', give: 'Send it or save to Photos', keep: 'Download the file', gotVideo: 'Your video is ready.', gotImage: 'Your picture is ready.', savedImage: 'Picture saved', reply: n => n ? `Write back to ${n}` : 'Write one back', repo: 'Open source. Make your own',
     guide: 'Gestures', talk: 'Feedback', ok: 'Got it', close: 'Close',
-    g1: 'Point one finger: write', g1b: 'Fold the others. When the fingertip lights up, the line follows it. Fold the finger or open your hand to stop.', g2: 'Hold an open palm: firework', g2b: 'One at a time, and it stays. Close your hand and open it again for the next.', g5: 'Slide an open palm: new scene', g5b: 'Move it left or right to go through the dark background and two city nights.', counted: 'This site counts visits anonymously. It never records what you write or the camera.', g3: 'No camera? Draw on the screen with your finger, or tap Firework and Scene.', g4: 'If it misses you: show one hand, about half a metre away, in a brighter room.',
+    g1: 'Point one finger: write', g1b: 'Fold the others. When the fingertip lights up, the line follows it. Fold the finger or open your hand to stop.', g2: 'Hold an open palm: firework', g2b: 'One at a time, and it stays. Close your hand and open it again for the next.', g5: 'Slide an open palm: new scene', g5b: 'Move it left or right to go through the dark background and the city nightscapes.', counted: 'This site counts visits anonymously. It never records what you write or the camera.', g3: 'No camera? Draw on the screen with your finger, or tap Firework and Scene.', g4: 'If it misses you: show one hand, about half a metre away, in a brighter room.',
     talkT: 'Tell us what you think', rate: 'How was it?', r3: 'Loved it', r2: 'It was OK', r1: 'Not great', note: 'What felt awkward, or what would you add?', talkP: 'This sends only what you enter here, plus phone or computer, camera on or off, and the page language. Never the picture or your card.', sendT: 'Send', need: 'Pick a rating or write a few words', sending: 'Sending…', thanks: 'Got it. Thank you!', sendFail: 'That did not send. Check your connection and try again. Your words are still here.', talkPreview: 'This is a preview, so nothing is sent. It works once the site is live with an inbox set.', noInbox: 'No feedback inbox has been set up yet.',
     frame: 'Portrait', frameOff: 'Landscape', soundOn: 'Sound on', soundOff: 'Sound off', lang: '中文',
     hTouch: 'Type below, or write on the screen', hHand: 'Type below, or point a finger to write in the air\nHold your palm open for a firework, slide it to change the scene', hLoad: p => `Getting hand tracking ready ${p}%. You can type meanwhile`, hPalm: 'Hold your palm open for a firework, slide it to change the scene', hFire: 'Each tap sets off one firework', full: 'The picture is full. Undo or clear first', hGift: 'Open your palm. The fireworks bloom from your hand', hTrackFail: 'Hand tracking did not load. Typing and the buttons still work',
@@ -43,7 +43,9 @@ const T = {
 };
 const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 
-const stage = new Stage($('cv'));
+const stage = new CityStage($('cv'));
+const landing = mountLanding(stage, home, canCam, () => count('github','点了 GitHub'));
+let generation = 0;
 // items：依次写下的内容，{ text } 是打的字，{ pts } 是手写的一笔。只有撤销和清空会拿走它们。
 // items holds everything written, in order. Only Undo and Clear ever remove anything.
 let mode = 'home', items = [], bursts = [], log = [], cur = null;
@@ -91,11 +93,11 @@ function animate(paths, { loop = null, end = null } = {}) {
   const long = paths.reduce((n, p) => n + p.length / p.v, 0), k = Math.max(1, long / 9); for (const p of paths) p.v *= k;
   play = { paths, i: -1, j: 0, gap: 0, acc: 0, from: [ratio()[0] * .5, ratio()[1] + .2], tail: 0, loop, end };
 }
-const put = (q, a) => { const [x, y] = stage.px(q); stage.tip = [x, y, x + 46 * stage.u, y + 270 * stage.u, a]; };
+const put = (q, a) => { const [x, y] = stage.px(q); stage.tip = [x, y, x + 46 * stage.u, y + 270 * stage.u, a, stage.intro]; };
 function stepPlay(dt) {
   const p = play;
   if (p.tail) { // 写完，仙女棒退场 The stick leaves
-    p.tail += dt; const q = p.last, e = Math.min(1, p.tail / 1); put([q[0] + .14 * e, q[1] + e * e], 1 - e); stage.want = e < .4 ? .6 : 0;
+    p.tail += dt; const q = p.last, e = Math.min(1, p.tail / 1); put(stage.intro ? q : [q[0] + .14 * e, q[1] + e * e], 1 - e); stage.want = e < .4 ? .6 : 0;
     if (p.tail > .35 && p.end) { const f = p.end; p.end = null; f(); }
     if (e >= 1 && play === p) { if (!p.loop) { stage.tip = null; play = null; } else { stage.tip = null; if (p.tail > p.loop.hold) stage.fade = Math.max(0, 1 - (p.tail - p.loop.hold) / .9); if (p.tail > p.loop.hold + 1) p.loop.again(); } }
     return;
@@ -141,6 +143,7 @@ function openPalm(q) { // 一次一朵，放了就留下 One at a time, and it s
 
 // ---------- 界面 screens ----------
 function show(m) {
+  if (m !== 'home') $('cv').setAttribute('aria-label', lang === 'zh' ? '夜色里的一根仙女棒' : 'Sparkler canvas');
   mode = m; closeMenu(); root.classList.toggle('writing', m === 'write'); root.classList.toggle('framed', m !== 'home'); root.classList.toggle('got', received && m !== 'home'); root.classList.toggle('named', m === 'done');
   $('home').hidden = m !== 'home'; $('write').classList.toggle('off', m !== 'write'); $('done').classList.toggle('off', m !== 'done');
   if (stage.resize() && (m === 'write' || m === 'done') && (items.length || bursts.length)) redraw();      // 卡片大小变了就立刻重画 Repaint at once if the card changed size
@@ -156,6 +159,7 @@ function words() {
   else { $('hTitle').textContent = cfg.title[lang]; $('hText').textContent = t('home'); $('bA').textContent = t(canCam ? 'cam' : 'plain'); $('bB').textContent = t('plain'); }
   $('bB').hidden = !canCam; $('bMore').hidden = received; $('bShare').textContent = received ? t('reply', card.name) : t('send'); $('to').placeholder = t('toPh'); $('name').placeholder = t('namePh'); $('bFrame').textContent = t(root.classList.contains('portrait') ? 'frameOff' : 'frame'); $('bAgain').textContent = t(received ? 'again' : 'preview2');
   $('bVideo').hidden = preview; $('repo').hidden = !/^https:\/\//.test(cfg.repoUrl); if (cfg.repoUrl) $('repo').href = cfg.repoUrl;
+  landing.update(mode === 'home' && !received, lang, sound.isMuted());
 }
 function closeMenu() { $('top').classList.remove('open'); for (const b of document.querySelectorAll('.menu')) b.setAttribute('aria-expanded', 'false'); }
 function setNames() { stage.names = received ? { to: card.to, from: card.name } : { to: cleanName($('to').value), from: cleanName($('name').value) }; }
@@ -165,14 +169,14 @@ function loadHands() {
   if (hand.ready()) return; tracker = t('hLoad', 0);
   hand.loadTracker(p => { tracker = t('hLoad', Math.round(p * 100)); }).then(() => { tracker = ''; hand.resetHand(); }, () => { tracker = ''; if (mode === 'write') hint(t('hTrackFail'), 6000); });
 }
-function wipe() { play = null; taken = null; stopTimers(); sound.stopMusic(); stage.clear(); stage.calm(); stage.fade = 1; stage.tip = null; stage.want = 0; cur = null; }
+function wipe() { generation++; play = null; taken = null; stopTimers(); sound.stopMusic(); stage.clear(); stage.calm(); stage.fade = 1; stage.tip = null; stage.want = 0; cur = null; }
 async function startWrite(cam) {
   if (received) { $('to').value = card.name; $('name').value = card.to; }                                 // 回信时两个名字对调 Names swap places in a reply
   count(received ? 'reply-start' : 'write-start', received ? '收到后回一张' : '开始写'); sound.start(); received = false; card = null; items = []; bursts = []; log = []; named = false; wipe(); $('say').value = '';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   show('write');
   if (cam && !hand.cameraOn() && !(await camera())) return hint(t(preview ? 'camPreview' : 'camFail'), 12000);
-  if (cam) loadHands(); cfg.backgrounds.forEach((_, i) => stage.load(i));
+  if (cam) loadHands();
 }
 async function startCard(cam) {
   count('card-play', '点开看了收到的卡片'); sound.start(); wipe(); show('play');
@@ -351,14 +355,32 @@ function resized() {
 new ResizeObserver(resized).observe($('cv'));
 
 function idle() { play = null; stage.clear(); put([0, -.12 * stage.H / stage.S], 1); stage.want = .55; }
-async function home() { // 首页自动写一遍 The first screen writes by itself
-  await loadFonts('2027'); if (mode !== 'home' || received) return;
-  stage.calm(); stage.fade = 1; stage.captionA = 0;
-  stage.clear(); taken = null; animate(lay({ text: 'Happy New Year' }), { loop: { hold: 6, again: home }, end: () => mode === 'home' && add(usual(true), { rise: true }) });
+// Keep a background change, font load or resize from restarting an older demo.
+async function home(manual = false, direction = 1) {
+  const id = ++generation;
+  const active = () => id === generation && mode === 'home' && !received;
+  play = null; stage.clear(); stage.calm(); stage.tip = null; stage.want = 0;
+  stage.fade = 1; stage.captionA = 0; taken = null;
+  let city = landing.city();
+  if (await stage.setBg(city.index, direction, stage.bg === 0 || stage.bg === city.index) !== city.index && active()) {
+    landing.fallback();
+    city = landing.city();
+    await stage.setBg(city.index, 1, true);
+  }
+  if (!active()) return;
+  const message = city.message;
+  $('cv').setAttribute('aria-label', city[lang] + ' · ' + message);
+  const english = message === 'Happy New Year';
+  if (english) await loadFonts(message);
+  if (!active()) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paths = greetingPaths(stage,message,smooth);
+  if (!manual && still) { stage.rebuild(paths); return; }
+  if (paths.length) animate(paths, {loop: still ? null : {hold:6, again:home}});
 }
 function open() {
-  stage.setBg(0, 1, true);
   const m = location.hash.match(/^#c=([\w-]+)$/); card = m ? decode(m[1]) : null; received = !!card; named = false; wipe();
+  if (received) stage.setBg(0, 1, true);
   show('home'); count(received ? '/card' : '/', received ? '打开了朋友的卡片' : '首页', true);
   if (received) { loadFonts(card.items.map(it => it.text || '').join('') + card.name + card.to); idle(); } else { home(); if (/^#c=/.test(location.hash)) hint(t('bad'), 6000); }
 }
