@@ -269,7 +269,7 @@ $('bSound').onclick = () => { sound.start(); sound.mute(!sound.isMuted()); words
 $('bLang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; hint(''); words(); };
 $('bFrame').onclick = () => { root.classList.toggle('portrait'); resized(); };
 // ---------- 手势说明和反馈 guide and feedback ----------
-$('counted').hidden = !counting; $('repo').addEventListener('click', () => count('github', '点了 GitHub'));
+if ($('counted')) $('counted').hidden = !counting; $('repo').addEventListener('click', () => count('github', '点了 GitHub'));
 $('bGuide').onclick = () => $('guide').showModal();
 $('bTalk').onclick = $('bTalk2').onclick = () => { $('talkMsg').textContent = ''; $('talk').showModal(); };
 for (const d of document.querySelectorAll('dialog')) { d.addEventListener('click', e => { if (e.target === d) d.close(); }); for (const b of d.querySelectorAll('.close')) b.onclick = () => d.close(); }
