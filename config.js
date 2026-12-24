@@ -5,7 +5,12 @@ export default {
   // 这个 key 可以公开。留空时，会改成打开 GitHub issue（需要填好 repoUrl）。
   // Feedback: get a free access key at web3forms.com and paste it here; it is safe to publish.
   // Leave it empty to open a GitHub issue instead (needs repoUrl).
-  feedback: { key: '', url: 'https://api.web3forms.com/submit' },
+  feedback: { key: '48cac17d-f29e-4d34-96fe-725dc28d87e7', url: 'https://api.web3forms.com/submit' },
+
+  // 匿名统计有多少人用：去 goatcounter.com 注册，把网址里你自己的那一段填进来（abc.goatcounter.com 就填 abc）。留空就不统计。
+  // host 是你的网站域名，只有在这个域名下才统计。Fork 之后请换成你自己的。
+  // Anonymous usage counts: sign up at goatcounter.com and put your code here. Empty turns it off. Only counts on this host.
+  analytics: { goatcounter: '', host: 'lucia-builder123.github.io' },
 
   // 你的仓库地址，会显示在结尾。留空就不显示。 Shown at the end of a card. Empty hides it.
   repoUrl: 'https://github.com/lucia-builder123/sparkler-letter',

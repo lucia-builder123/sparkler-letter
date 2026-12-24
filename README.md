@@ -48,6 +48,12 @@
 
 *Feedback goes to your inbox once you paste a free Web3Forms key into `feedback.key`. If you fork this, use your own key.*
 
+### 看有多少人用
+
+去 [goatcounter.com](https://www.goatcounter.com) 免费注册，把你的代号填到 `config.js` 的 `analytics.goatcounter`，`host` 换成你的域名。会统计打开、开摄像头、写字、放烟花、换背景、写完、发链接、存视频的次数。不用 cookie，不记录写的内容、名字和摄像头画面。留空就完全不统计。自己测试时打开 `网址?count=off`，这台设备就不再计入。
+
+*Optional anonymous counts through GoatCounter: no cookies, and never what people write or what the camera sees. Leave it empty to turn it off.*
+
 本地运行（摄像头需要 `localhost` 或 `https`，直接双击 `index.html` 不行）：
 
 ```bash
@@ -66,6 +72,7 @@ python3 -m http.server 8000
 | `js/point.js` | 判断是不是伸出食指在写字，避免手掠过时误触 |
 | `js/palm.js` | 分清手掌是停住（烟花）还是平移（换背景） |
 | `js/card.js` | 笔迹和链接互相转换 |
+| `js/count.js` | 匿名统计，默认关闭 |
 | `js/audio.js` | 声音，全部实时合成 |
 | `js/app.js` | 界面和流程 |
 

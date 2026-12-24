@@ -72,3 +72,4 @@ dialog .small{font-size:13px;margin-top:8px}
 #talkMsg:empty{display:none}
 #talkMsg{color:var(--gold);white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:430px){#top{gap:0;right:6px}.ghost{padding:0 8px}}
+.fine{font-size:12px;opacity:.6}
