@@ -13,7 +13,7 @@ let lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
 
 const T = {
   zh: {
-    home: '敲几个字，仙女棒替你写在夜空里。张开手掌，放一朵烟花，停在画面上。', cam: '开摄像头写', plain: '不开摄像头',
+    home: '伸出食指，指尖就是仙女棒，在夜空里写字。也可以敲字，让它替你写。', cam: '开摄像头写', plain: '不开摄像头',
     from: n => n ? `${n} 用仙女棒给你写了一句话` : '有人用仙女棒给你写了一句话', card: '打开摄像头，火光会照亮你的脸。画面只留在你的设备上。', light: '点燃看看', noCam: '不开摄像头，直接看',
     say: '写出来', sayPh: '敲几个字，或直接用手写', scene: '换背景', undo: '撤销', clear: '清空', fire: '放烟花', done: '写完了', sign: '署名', again: '再看一次', preview2: '看完整效果', video: '存成视频', more: '继续写', send: '把链接发给朋友', reply: '写一张回给 TA', repo: '开源，做一张你自己的',
     guide: '手势说明', talk: '反馈', talk2: '说说你的感受', ok: '知道了', close: '关闭',
@@ -25,7 +25,7 @@ const T = {
     camFail: '摄像头没打开，敲字和按钮照样能用。如果你在微信或小红书里，请用浏览器打开。', empty: '先敲几个字，或写点什么', copied: '链接已复制，发给朋友吧', copyFail: '复制不了，请长按选中：', rec: '正在录制，请等它写完', recFail: '这个浏览器存不了视频，可以用录屏', saved: '视频已保存', preview: '这是预览版，链接要等网站上线后才能发。朋友看到的和「看完整效果」一样。', share: n => n ? `${n} 用仙女棒给你写了一句话` : '我用仙女棒给你写了一句话', bad: '这个链接不完整，不过你可以自己写一张',
   },
   en: {
-    home: 'Type a few words and a sparkler writes them across the night. Open your palm and a firework blooms and stays.', cam: 'Write with the camera', plain: 'Without the camera',
+    home: 'Point a finger and write across the night like a sparkler. Or type, and it writes for you.', cam: 'Write with the camera', plain: 'Without the camera',
     from: n => n ? `${n} wrote you something with a sparkler` : 'Someone wrote you something with a sparkler', card: 'With the camera on, its light falls on your face. The picture never leaves your device.', light: 'Light it', noCam: 'Watch without the camera',
     say: 'Write it', sayPh: 'Type, or write by hand', scene: 'Scene', undo: 'Undo', clear: 'Clear', fire: 'Firework', done: 'Done', sign: 'From', again: 'Watch again', preview2: 'Play it all', video: 'Save video', more: 'Keep writing', send: 'Send the link', reply: 'Write one back', repo: 'Open source. Make your own',
     guide: 'Gestures', talk: 'Feedback', talk2: 'Tell us what you think', ok: 'Got it', close: 'Close',
